@@ -66,7 +66,7 @@ int main (int argc, char *argv[])
     printf("%s color convert file: %s to %s\r\n", argv[0], argv[1], file_out);
 
     fputs("<!doctype html> <html> <head> <style>  p {  margin-top: 0em ; margin-bottom: 0em ; style=\"font-family:courier;\"  }  </style> </head> <body>", fptr_out);
-"
+// "
 // <!doctype html>
 // <html>
 // <head>
