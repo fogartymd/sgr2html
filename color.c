@@ -42,15 +42,22 @@ struct color_commands cc[] = {
 
 int main (int argc, char *argv[]) 
 {
-    float num, time;
+    // float num, time;
     long line_count = 0;
     FILE *fptr_in, *fptr_out;
     char file_out[FILENAME_MAX];
     char line[1000], out_line[1100];
+    bool debug = false;
+
+    if (argc < 2)
+    {
+        printf("%s color convert file: argv[1] to argv[1].html\r\n", argv[0]);
+        exit(ERR_FILE_ARG_NOT_FOUND);
+    }
 
     if ((fptr_in = fopen(argv[1],"r")) == NULL)
     {
-        printf("Error! opening file %s", argv[1]);
+        printf("Error opening file %s\r\n", argv[1]);
         exit(ERR_FILE_ARG_NOT_FOUND);
     }
 
@@ -63,23 +70,11 @@ int main (int argc, char *argv[])
         exit(ERR_CANNOT_OPEN_FOR_WRITE);
     }
 
-    printf("%s color convert file: %s to %s\r\n", argv[0], argv[1], file_out);
 
     fputs("<!doctype html> <html> <head> <style>  p {  margin-top: 0em ; margin-bottom: 0em ; style=\"font-family:courier;\"  }  </style> </head> <body>", fptr_out);
-// "
-// <!doctype html>
-// <html>
-// <head>
-//   <style>
-//     p {
-//       margin-top: 0em ;
-//       margin-bottom: 0em ;
-//       style="font-family:courier;"
-//     }
-//   </style>
-// </head>
-// <body>
 
+    // light gray background makes colors like yellow readable
+    fputs("<body style=\"background-color:lightgray;\"> </body>", fptr_out);
 
     do
     {
@@ -87,6 +82,7 @@ int main (int argc, char *argv[])
         // line_items = fscanf (fptr_in, "%f,%f", &time, &num);
         if (fgets(line, sizeof(line)-1, fptr_in ) != NULL)
         {
+            line_count++;
             found = false;
             for (int i = 0; i < sizeof(cc) / sizeof(cc[0]); i ++) 
             {
@@ -109,6 +105,7 @@ int main (int argc, char *argv[])
                     break;
                 }
             }
+
             if (!found) {
 
                 char *kclr = strstr(line, "\r\n");
@@ -126,7 +123,7 @@ int main (int argc, char *argv[])
         }
 
         if (feof(fptr_in)) {
-            puts("got feof");
+            if (debug) printf("EOF after %ld lines\r\n", line_count);
             break;
         }
     } while (1);
@@ -135,67 +132,8 @@ int main (int argc, char *argv[])
 
     fclose(fptr_in);
     fclose(fptr_out);
-    printf("Done\r\n");
-#if 0
-    samples = malloc(line_count * sizeof(float));
 
-    rewind(fptr_in);
-    for (long i = 0; i < line_count; i++) 
-    {
-        fscanf (fptr_in, "%f", &samples[i]);
-    }
-    fclose(fptr_in); 
-
-
-    long off_peak = find_negative_peak(samples, line_count, - 2.0);
-    if (off_peak < 0) {
-        printf("terminal peak not detected\r\n");
-        exit(ERR_NO_TERMINAL_PEAK);
-    }
-    // printf("off_peak@ %ld", off_peak);
-
-    int run_time = (int) (SAMPLE_PERIOD_MS * (off_peak - inrush_peak));
-    // printf("peaks detected for total run time of %ld samples (%d ms)\r\n", off_peak - inrush_peak, run_time);
-
-    if (run_time < RUN_TIME_LOW) {
-        printf("run time too short < %d\r\n", RUN_TIME_LOW);
-        exit(ERR_RUN_TIME_TOO_SHORT);
-    }
-    
-    if (run_time > RUN_TIME_HIGH) {
-        printf("run time too long > %d\r\n", RUN_TIME_HIGH);
-        exit(ERR_RUN_TIME_TOO_LONG);
-    }
-
-    double average = 0;
-    for (int i = inrush_peak; i < off_peak; i++) 
-    {
-        average += samples[i];
-    }
-    average /= off_peak - inrush_peak;
-    average *= 1000; // convert from A to mA
-
-    // printf("average current = %1.3f mA\r\n", average);
-    if (average < MEAN_CURRENT_LOW) {
-        printf("average current too low < %d\r\n", MEAN_CURRENT_LOW);
-        exit(ERR_AVERAGE_CURRENT_TOO_LOW);
-    }
-
-    if (average > MEAN_CURRENT_HIGH) {
-        printf("average current too high > %d\r\n", MEAN_CURRENT_HIGH);
-        exit(ERR_AVERAGE_CURRENT_TOO_HIGH);
-    }
-
-    free(samples);
-    
-    printf("######     #     #####   ##### \r\n");
-    printf("#     #   # #   #     # #     #\r\n");
-    printf("#     #  #   #  #       #      \r\n");
-    printf("######  #     #  #####   #####\r\n");
-    printf("#       #######       #       #\r\n");
-    printf("#       #     # #     # #     #\r\n");
-    printf("#       #     #  #####   #####\r\n");
-#endif
+    if (debug) printf("done\r\n");
 
     return 0;
 }
