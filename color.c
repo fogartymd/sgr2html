@@ -128,7 +128,7 @@ int main (int argc, char *argv[])
         }
     } while (1);
 
-    fputs("<\body>", fptr_out);
+    fputs("</body>", fptr_out);
 
     fclose(fptr_in);
     fclose(fptr_out);

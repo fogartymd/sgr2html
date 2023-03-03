@@ -1,0 +1,11 @@
+
+Light gray background
+
+
+[34mThis here is blue[0m
+default color (black)
+[33mAnd now yellow, can you read me?[0m
+[32mThis here is green[0m
+[31mThis here is red[0m
+That's all folks.
+
