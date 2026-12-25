@@ -1,0 +1,19 @@
+<pre style="margin:0;padding:1em;overflow-x:auto;background-color:#d3d3d3;color:#000000;font-family:Consolas,Menlo,'DejaVu Sans Mono',monospace;">
+<span style="font-weight:bold;">bug.c:</span> In function ‘<span style="font-weight:bold;">main</span>’:
+<span style="font-weight:bold;">bug.c:5:14:</span> <span style="color:#870087;font-weight:bold;">warning: </span>format ‘<span style="font-weight:bold;">%s</span>’ expects argument of type ‘<span style="font-weight:bold;">char *</span>’, but argument 2 has type ‘<span style="font-weight:bold;">int</span>’ [<span style="color:#870087;font-weight:bold;">-Wformat=</span>]
+    5 |     printf(&quot;<span style="color:#870087;font-weight:bold;">%s</span>\n&quot;, <span style="color:#005f00;">42</span>);
+      |             <span style="color:#870087;font-weight:bold;">~^</span>     <span style="color:#005f00;">~~</span>
+      |              <span style="color:#870087;font-weight:bold;">|</span>     <span style="color:#005f00;">|</span>
+      |              <span style="color:#870087;font-weight:bold;">|</span>     <span style="color:#005f00;">int</span>
+      |              <span style="color:#870087;font-weight:bold;">char *</span>
+      |             <span style="color:#005f00;">%d</span>
+<span style="font-weight:bold;">bug.c:6:13:</span> <span style="color:#a30000;font-weight:bold;">error: </span>expected ‘<span style="font-weight:bold;">;</span>’ before ‘<span style="font-weight:bold;">}</span>’ token
+    6 |     return 0
+      |             <span style="color:#a30000;font-weight:bold;">^</span>
+      |             <span style="color:#005f00;">;</span>
+    7 | <span style="color:#005f00;">}</span>
+      | <span style="color:#005f00;">~</span>            
+<span style="font-weight:bold;">bug.c:4:9:</span> <span style="color:#870087;font-weight:bold;">warning: </span>unused variable ‘<span style="font-weight:bold;">unused</span>’ [<span style="color:#870087;font-weight:bold;">-Wunused-variable</span>]
+    4 |     int <span style="color:#870087;font-weight:bold;">unused</span>;
+      |         <span style="color:#870087;font-weight:bold;">^~~~~~</span>
+</pre>

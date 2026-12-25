@@ -1,0 +1,3 @@
+if (a < b && c > d) return "x";
+<script>alert('not run')</script>
+[31m</span></pre><b>&amp;[0m

@@ -1,0 +1,10 @@
+[1mdiff --git a/before b/after[m
+[1mindex 4cb29ea..ea14db2 100644[m
+[1m--- a/before[m
+[1m+++ b/after[m
+[36m@@ -1,3 +1,4 @@[m
+ one[m
+[31m-two[m
+[32m+[m[32m2[m
+ three[m
+[32m+[m[32mfour[m

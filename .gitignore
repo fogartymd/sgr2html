@@ -2,3 +2,7 @@
 *.exe
 *.o
 *.txt
+/sgr2html
+/sgr2html-san
+__pycache__/
+!tests/cases/*.html
