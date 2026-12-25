@@ -1,0 +1,7 @@
+# Test data is compared byte for byte, so never convert its line endings.
+*.ansi          -text
+tests/cases/*   -text
+
+# Needed by sh, make and gcc under WSL even when checked out on Windows.
+*.sh            text eol=lf
+Makefile        text eol=lf

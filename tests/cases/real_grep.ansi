@@ -1,0 +1,3 @@
+[35m[Kbug.c[m[K[36m[K:[m[K[32m[K2[m[K[36m[K:[m[K[01;31m[Kint[m[K main(void)
+[35m[Kbug.c[m[K[36m[K:[m[K[32m[K4[m[K[36m[K:[m[K    [01;31m[Kint[m[K unused;
+[35m[Kbug.c[m[K[36m[K:[m[K[32m[K5[m[K[36m[K:[m[K    pr[01;31m[Kint[m[Kf("%s\n", 42);
