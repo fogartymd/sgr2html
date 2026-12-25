@@ -1,5 +1,5 @@
 /*
- * color.c - convert terminal output containing ANSI escape codes to HTML.
+ * sgr2html.c - convert terminal output containing ANSI escape codes to HTML.
  *
  * The input is read one byte at a time by a small state machine, so there is
  * no limit on line length. Text goes into a single <pre> block, which keeps

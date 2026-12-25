@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CASES = ROOT / "tests" / "cases"
-BINARY = ROOT / ("ansi2html.exe" if os.name == "nt" else "ansi2html")
+BINARY = ROOT / ("sgr2html.exe" if os.name == "nt" else "sgr2html")
 
 
 def run(*args, data=b"", cwd=None):

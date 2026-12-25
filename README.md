@@ -1,4 +1,4 @@
-# ansi_to_html
+# sgr2html
 
 Turn colored terminal output into HTML, so you can attach it to a bug report or
 share it with another developer without losing the colors.
@@ -8,17 +8,17 @@ same spacing and colors. It is a single C99 file with no dependencies.
 
 ## Build
 
-    cc -O2 color.c -o ansi2html
+    cc -O2 sgr2html.c -o sgr2html
 
 Or run `make`. With Microsoft's compiler, from a Developer Command Prompt:
 
-    cl color.c /Fe:ansi2html.exe
+    cl sgr2html.c /Fe:sgr2html.exe
 
 ## Use
 
-    ./ansi2html build.log              # writes build.log.html
-    ./ansi2html -o out.html build.log  # choose the output name
-    make 2>&1 | ./ansi2html - > out.html
+    ./sgr2html build.log              # writes build.log.html
+    ./sgr2html -o out.html build.log  # choose the output name
+    make 2>&1 | ./sgr2html - > out.html
 
 | Option       | Effect                                                     |
 |--------------|------------------------------------------------------------|
@@ -73,3 +73,7 @@ Each `tests/cases/*.ansi` file is converted and compared with the matching
 `.html` file. After an intentional output change, run
 `python3 tests/run_tests.py --update` and review the diff. Inputs come from
 `tests/make_inputs.py`, or from real programs via `tests/capture_real.sh`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
