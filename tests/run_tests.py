@@ -108,6 +108,54 @@ class Behavior(unittest.TestCase):
             body(data), '<span style="color:#a30000;">' + "x" * 100_000
             + "</span>")
 
+    def test_carriage_return_overwrites(self):
+        self.assertEqual(body(b"12345\rab\n"), "ab345\n")
+        self.assertEqual(body(b"old\r\nnew\r\r\n"), "old\nnew\n")
+
+    def test_overwritten_text_takes_the_new_style(self):
+        self.assertEqual(body(b"\x1b[31mxxxx\x1b[0m\ryy"),
+                         'yy<span style="color:#a30000;">xx</span>')
+
+    def test_erase_in_line(self):
+        self.assertEqual(body(b"abcdef\r\x1b[2C\x1b[K"), "ab")
+        self.assertEqual(body(b"abcdef\r\x1b[2C\x1b[1K"), "   def")
+        self.assertEqual(body(b"abcdef\x1b[2Kx"), "      x")
+
+    def test_cursor_movement(self):
+        self.assertEqual(body(b"one\ntwo\n\x1b[2AONE\x1b[2B\rthree"),
+                         "ONE\ntwo\nthree")
+        self.assertEqual(body(b"abc\x1b[2DX\x1b[5GY"), "aXc Y")
+        self.assertEqual(body(b"one\ntwo\x1b[1F\x1b[J"), "")
+
+    def test_clearing_the_screen_keeps_history(self):
+        self.assertEqual(body(b"kept\n\x1b[H\x1b[2Jnext"), "kept\nnext")
+
+    def test_tabs(self):
+        self.assertEqual(body(b"a\tb"), "a\tb")
+        self.assertEqual(body(b"a\tb\rxy"), "xy      b")
+        self.assertEqual(body(b"abcdefghij\r\tX"), "abcdefghXj")
+
+    def test_wide_and_combining_characters(self):
+        def redraw(text):
+            return body(text.encode())
+        self.assertEqual(redraw("\u4e00\u4e8c\rab"), "ab\u4e8c")
+        self.assertEqual(redraw("\u4e00x\ra"), "a x")
+        self.assertEqual(redraw("e\u0301f\rxy"), "xy")
+        self.assertEqual(redraw("ab\be\u0301"), "ae\u0301")
+
+    def test_invalid_utf8_passes_through(self):
+        data = b"\xff\xc3(\x80 \xe2\x82\n"
+        self.assertIn(data, fragment(data))
+
+    def test_lines_beyond_the_window_are_final(self):
+        data = b"".join(b"%d\n" % i for i in range(3000))
+        out = body(data + b"\x1b[5000Fchanged").split("\n")
+        self.assertEqual(out[1999:2002], ["1999", "2000", "changed"])
+        self.assertEqual(len(out), 3001)
+
+    def test_huge_cursor_moves_are_limited(self):
+        self.assertLess(len(body(b"\x1b[99999999Cx\x1b[99999999Gy")), 1100)
+
     def test_dark_theme(self):
         self.assertIn(b"background-color:#1e1e1e", fragment(b"x", "--dark"))
 
@@ -139,11 +187,13 @@ class Behavior(unittest.TestCase):
         rng = random.Random(1234)
         pieces = [b"\x1b", b"[", b"]", b"m", b";", b":", b"0", b"1", b"38",
                   b"5", b"48", b"2", b"?", b"(", b"\\", b"\x07", b"\r", b"\n",
-                  b"<", b"&", b">", b'"', b" ", b"a", b"P", b"\x00"]
+                  b"<", b"&", b">", b'"', b" ", b"a", b"P", b"\x00",
+                  b"A", b"B", b"C", b"D", b"G", b"J", b"K", b"9", b"\t",
+                  b"\b", "\u4e00".encode(), "\u0301".encode(), b"\xe2"]
         for i in range(300):
             data = b"".join(rng.choices(pieces, k=rng.randint(0, 200)))
             with self.subTest(i=i, data=data):
-                checker = parse(fragment(data).decode())
+                checker = parse(fragment(data).decode("utf-8", "replace"))
                 self.assertEqual((checker.errors, checker.stack), ([], []))
 
     def test_plain_text_round_trips(self):
