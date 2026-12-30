@@ -61,8 +61,13 @@ yellow looks olive, for example. When a program sets its own background color,
 the standard xterm colors are used. 256-color and 24-bit colors are never
 adjusted.
 
-This is not a terminal emulator. Cursor movement is ignored, and a line that was
-redrawn with a carriage return (a progress bar) appears once per redraw.
+Redrawn text ends up as a terminal would show it, so a progress bar appears once,
+in its final state. Carriage return, backspace, erase (`K`, `J`) and cursor
+movement (`A` to `G`) are applied to the last 1,000 lines.
+
+This is not a full terminal emulator. It doesn't know the width of your
+terminal, so long lines never wrap, and commands that address the whole screen
+(clear, go to row and column) are ignored, which keeps the earlier output.
 
 ## Tests
 

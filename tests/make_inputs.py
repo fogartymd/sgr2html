@@ -64,7 +64,16 @@ def inputs():
         f"{E}(Bcharset{E}(B\n"
         f"{E}7saved{E}8 cursor\n"
         f"{E}P1$r0m{E}\\device string\n"
-        "bell\x07 and back\x08space\n")
+        "bell\x07 and backk\x08space\n")
+
+    yield "progress_bars", (
+        "".join(f"\r[{'#' * n:<10}] {n * 10}%" for n in range(11)) + "\n"
+        + f"downloading a very long file name\r{E}[Kdone\n"
+        + "layer a: waiting\nlayer b: waiting\nlayer c: waiting\n"
+        + f"{E}[3A\r{E}[2K{E}[32mlayer a: done{E}[0m\n"
+        + f"{E}[1B\r{E}[2Klayer c: 50%\n"
+        + f"spinner |\b/\b-\b{sgr(32, chr(0x2714))}\n"
+        + "一二三四\rab\n")
 
     yield "carriage_returns", (
         "crlf line\r\n"
